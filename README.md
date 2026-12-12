@@ -197,6 +197,11 @@ flexible report tools, strict token/context discipline, read-only by default.
   / `appmetrica_run_report` / `appmetrica_run_timeseries` /
   `appmetrica_run_drilldown` — **AppMetrica** (mobile app analytics). See
   [AppMetrica](#appmetrica-mobile-apps) — it needs your own OAuth app.
+- `appmetrica_crash_samples` — individual AppMetrica crash reports with the
+  crashing thread's stack, exception message and exact build number, from the
+  Logs API (`/logs/v1/export/crashes.json`). Filters by crash group, a substring,
+  version, build and OS; returns per-group counts and a few samples. No device
+  identifiers are requested.
 - `login` / `submit_code` — sign in to Yandex Metrica from your MCP client, no
   terminal needed: `login` opens the browser and captures the code over a local
   redirect, or hands back a URL and takes the pasted code via `submit_code`.

@@ -20,6 +20,7 @@ import {
     registerAppmetricaRunReport,
     registerAppmetricaRunTimeseries,
 } from './tools/appmetrica.js'
+import { registerAppmetricaCrashSamples } from './tools/appmetricaCrashes.js'
 import { registerDescribeCounter } from './tools/describeCounter.js'
 import { registerGetMetadata } from './tools/getMetadata.js'
 import { registerLogsClean } from './tools/logsClean.js'
@@ -87,6 +88,7 @@ export function createServer(config: Config = loadConfig()): McpServer {
     registerAppmetricaRunReport(server, ctx)
     registerAppmetricaRunTimeseries(server, ctx)
     registerAppmetricaRunDrilldown(server, ctx)
+    registerAppmetricaCrashSamples(server, ctx)
 
     return server
 }

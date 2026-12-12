@@ -90,7 +90,8 @@ export const APPMETRICA_NOTES: readonly string[] = [
     // and guessing costs a failed round-trip, so spell it out.
     'Crashes: use the ym:cr: namespace, NOT ym:ge:. Top crashes = metrics ["ym:cr:crashes"] grouped by ["ym:cr:crashGroupName"], sorted ["-ym:cr:crashes"].',
     'Crash field names that do NOT exist (the API rejects them): ym:cr:crashName, ym:cr:osName, ym:cr:osVersionInfo, ym:cr:crashGroupId, ym:cr:errors, ym:cr:anrs, ym:cr:crashFreeUsers. Use crashGroupName, operatingSystemInfo and operatingSystemVersion instead.',
-    "Filter by platform with ym:cr:operatingSystemInfo=='android' or =='ios' — the VALUES are lowercase, while the dimension renders them as \"Android\"/\"iOS\".",
+    'Filter by platform with ym:cr:operatingSystemInfo==\'android\' or ==\'ios\' — the VALUES are lowercase, while the dimension renders them as "Android"/"iOS".',
+    'Stack traces, exception messages and exact build numbers of individual crashes are not in the Reporting API: use appmetrica_crash_samples (Logs API).',
     'There is no crash-free-rate metric. Compute it yourself: 1 - (ym:cr:users over the period ÷ ym:ge:users over the same period, same platform filter).',
-    'Compare crash counts across app versions only alongside each version\'s active users (ym:ge:users grouped by ym:ge:appVersion) — a freshly rolled-out version always shows few crashes simply because few people run it.',
+    "Compare crash counts across app versions only alongside each version's active users (ym:ge:users grouped by ym:ge:appVersion) — a freshly rolled-out version always shows few crashes simply because few people run it.",
 ]
